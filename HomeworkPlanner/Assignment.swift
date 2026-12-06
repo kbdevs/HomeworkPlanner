@@ -4,14 +4,16 @@ import SwiftData
 // MODEL: one homework assignment saved with SwiftData
 @Model
 final class Assignment {
-    var className: String = ""
+    // Called course, not className: SwiftData's stored object already has a
+    // className property, and it showed "NSManagedObject" instead of the class
+    var course: String = ""
     var title: String = ""
     var dueDate: Date = Date.now
     var notes: String = ""
     var isCompleted: Bool = false
 
-    init(className: String, title: String, dueDate: Date, notes: String = "", isCompleted: Bool = false) {
-        self.className = className
+    init(course: String, title: String, dueDate: Date, notes: String = "", isCompleted: Bool = false) {
+        self.course = course
         self.title = title
         self.dueDate = dueDate
         self.notes = notes

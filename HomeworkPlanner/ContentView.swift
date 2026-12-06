@@ -157,7 +157,7 @@ struct AssignmentRow: View {
             .accessibilityLabel(assignment.isCompleted ? "Mark as not done" : "Mark as done")
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(assignment.className)
+                Text(assignment.course)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.tint)
 
@@ -181,14 +181,14 @@ struct AddAssignmentView: View {
     @Environment(\.dismiss) private var dismiss
     let viewModel: PlannerViewModel
 
-    @State private var className = ""
+    @State private var course = ""
     @State private var title = ""
     @State private var dueDate = AddAssignmentView.defaultDueDate()
     @State private var notes = ""
 
     // The Add button stays off until the class and title are filled in
     private var canSave: Bool {
-        className.trimmingCharacters(in: .whitespaces).isEmpty == false
+        course.trimmingCharacters(in: .whitespaces).isEmpty == false
             && title.trimmingCharacters(in: .whitespaces).isEmpty == false
     }
 
@@ -196,7 +196,7 @@ struct AddAssignmentView: View {
         NavigationStack {
             Form {
                 Section("Assignment") {
-                    TextField("Class", text: $className)
+                    TextField("Class", text: $course)
                         .textInputAutocapitalization(.words)
                     TextField("Title", text: $title)
                     DatePicker("Due", selection: $dueDate)
@@ -215,7 +215,7 @@ struct AddAssignmentView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Add") {
-                        viewModel.addAssignment(className: className, title: title, dueDate: dueDate, notes: notes)
+                        viewModel.addAssignment(course: course, title: title, dueDate: dueDate, notes: notes)
                         dismiss()
                     }
                     .disabled(canSave == false)
@@ -249,7 +249,7 @@ struct AssignmentDetailView: View {
             }
 
             Section("Details") {
-                TextField("Class", text: $assignment.className)
+                TextField("Class", text: $assignment.course)
                 TextField("Title", text: $assignment.title)
                 DatePicker("Due", selection: $assignment.dueDate)
             }
@@ -284,11 +284,11 @@ struct AssignmentDetailView: View {
         )
         let context = container.mainContext
         let calendar = Calendar.current
-        context.insert(Assignment(className: "CIS 137", title: "Final Project",
+        context.insert(Assignment(course: "CIS 137", title: "Final Project",
                                   dueDate: calendar.date(byAdding: .day, value: 6, to: .now) ?? .now))
-        context.insert(Assignment(className: "Psychology", title: "Module 17 Quiz",
+        context.insert(Assignment(course: "Psychology", title: "Module 17 Quiz",
                                   dueDate: calendar.date(byAdding: .day, value: -1, to: .now) ?? .now))
-        context.insert(Assignment(className: "CIS 284", title: "Week 17 Assignment",
+        context.insert(Assignment(course: "CIS 284", title: "Week 17 Assignment",
                                   dueDate: calendar.date(byAdding: .day, value: 2, to: .now) ?? .now,
                                   isCompleted: true))
 

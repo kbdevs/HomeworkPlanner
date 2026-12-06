@@ -32,9 +32,9 @@ final class PlannerViewModel {
         assignments = (try? modelContext.fetch(descriptor)) ?? []
     }
 
-    func addAssignment(className: String, title: String, dueDate: Date, notes: String) {
+    func addAssignment(course: String, title: String, dueDate: Date, notes: String) {
         let assignment = Assignment(
-            className: className.trimmingCharacters(in: .whitespacesAndNewlines),
+            course: course.trimmingCharacters(in: .whitespacesAndNewlines),
             title: title.trimmingCharacters(in: .whitespacesAndNewlines),
             dueDate: dueDate,
             notes: notes
